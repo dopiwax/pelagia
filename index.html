@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091415">
+  <meta name="description" content="Пелагия — концепт выставки об океане. От солнечной поверхности до тьмы, где свет создаёт сама жизнь.">
+  <title>Пелагия — Свет на глубине</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/playfair-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./experience.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 36 30"><path d="M2 10C8 3 14 3 20 10s10 6 14 0M2 16c6-7 12-7 18 0s10 6 14 0M2 22c6-7 12-7 18 0s10 6 14 0"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="scroll" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <a class="skip" href="#dive">К карте глубин</a>
+  <header class="header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="Пелагия, в начало"><svg aria-hidden="true"><use href="#mark"/></svg><span>Пелагия</span></a>
+      <button class="icon-button nav-toggle" type="button" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+      <nav class="nav" id="nav" aria-label="Навигация">
+        <a href="#dive">Погружение</a><a href="#exhibition">Выставка</a><a href="#visit">Визит</a>
+      </nav>
+      <a class="button button-outline header-cta" href="#visit">Выбрать сеанс</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <picture>
+          <source media="(max-width: 650px)" srcset="./assets/hero-mobile.webp" width="720" height="960">
+          <img src="./assets/hero.webp" width="1920" height="870" alt="" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="shell hero-shell">
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> Иммерсивная выставка об океане</p>
+          <h1 id="hero-title">Свет на<br>глубине</h1>
+          <p class="hero-copy">От последних лучей солнца до мира, где свет создают сами обитатели.</p>
+          <a class="button button-primary" href="#dive">Начать погружение</a>
+        </div>
+        <div class="hero-depth"><span>Глубина маршрута</span><strong>4&#8239;000 м</strong></div>
+        <div class="hero-bottom">
+          <a class="scroll-link" href="#dive"><svg aria-hidden="true"><use href="#scroll"/></svg><span>К карте глубин</span></a>
+          <span>Три зоны океана</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dive shell" id="dive" aria-labelledby="dive-title">
+      <div class="section-heading">
+        <h2 id="dive-title">Карта глубин</h2>
+        <p>Выберите зону и посмотрите, как меняется свет с каждым погружением.</p>
+      </div>
+      <div class="dive-layout">
+        <div class="zone-tabs" role="tablist" aria-label="Зоны океана" aria-orientation="vertical">
+          <button class="zone-tab" type="button" role="tab" id="tab-sun" data-zone="sun" aria-selected="true" aria-controls="zone-sun"><span class="zone-dot"></span><span><strong>Свет</strong><small>До 200 м</small></span></button>
+          <button class="zone-tab" type="button" role="tab" id="tab-twilight" data-zone="twilight" aria-selected="false" aria-controls="zone-twilight" tabindex="-1"><span class="zone-dot"></span><span><strong>Сумерки</strong><small>200–1&#8239;000 м</small></span></button>
+          <button class="zone-tab" type="button" role="tab" id="tab-night" data-zone="night" aria-selected="false" aria-controls="zone-night" tabindex="-1"><span class="zone-dot"></span><span><strong>Тьма</strong><small>1&#8239;000–4&#8239;000 м</small></span></button>
+        </div>
+        <div class="zone-panels">
+          <article id="zone-sun" class="zone-panel" role="tabpanel" aria-labelledby="tab-sun" tabindex="0">
+            <img src="./assets/sun.webp" width="642" height="605" alt="Стая серебристых рыб под лучами солнца" loading="lazy">
+            <div class="zone-copy"><p class="zone-name">Эпипелагиаль</p><h3>Солнечная зона</h3><p>Здесь ещё достаточно света для фотосинтеза. У поверхности вода кажется ярче, и хорошо видны силуэты рыб.</p></div>
+          </article>
+          <article id="zone-twilight" class="zone-panel" role="tabpanel" aria-labelledby="tab-twilight" tabindex="0" hidden>
+            <img src="./assets/twilight.webp" width="642" height="605" alt="Полупрозрачная светящаяся лента в синей воде" fetchpriority="low">
+            <div class="zone-copy"><p class="zone-name">Мезопелагиаль</p><h3>Зона сумерек</h3><p>Солнечный свет становится едва заметным. У некоторых животных собственное свечение помогает охотиться или скрываться.</p></div>
+          </article>
+          <article id="zone-night" class="zone-panel" role="tabpanel" aria-labelledby="tab-night" tabindex="0" hidden>
+            <img src="./assets/night.webp" width="642" height="605" alt="Красноватая медуза, подсвеченная прожектором" fetchpriority="low">
+            <div class="zone-copy"><p class="zone-name">Батипелагиаль</p><h3>Зона вечной тьмы</h3><p>Солнце сюда уже не проникает. В темноте вспышка живого света может выдать добычу или отвлечь хищника.</p></div>
+          </article>
+        </div>
+      </div>
+      <p class="science-link"><a href="https://oceanexplorer.noaa.gov/ocean-fact/light-distributed/">Границы зон по данным NOAA Ocean Exploration</a></p>
+    </section>
+
+    <section class="exhibition shell" id="exhibition" aria-labelledby="exhibition-title">
+      <figure class="exhibition-photo" data-reveal>
+        <img src="./assets/hall.webp" width="642" height="605" alt="Концепт тёмного зала с панорамной проекцией медузы и силуэтами посетителей" loading="lazy">
+        <figcaption>Концепт зала панорамной проекции</figcaption>
+      </figure>
+      <div class="exhibition-copy">
+        <h2 id="exhibition-title">Внутри выставки</h2>
+        <p class="intro">Пройдите путь от поверхности до глубины через изображение, звук и интерактивную карту.</p>
+        <dl class="program">
+          <div><dt>Панорамная проекция</dt><dd>Масштабный зал, в котором свет меняется от сцены к сцене.</dd></div>
+          <div><dt>Звуковой ландшафт</dt><dd>Художественные звуковые сцены для каждой зоны океана.</dd></div>
+          <div><dt>Карта погружения</dt><dd>Интерактивный маршрут с короткими объяснениями и иллюстрациями.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="shell visit-inner">
+        <div>
+          <h2 id="visit-title">Ваше погружение</h2>
+          <p>Запланируйте около часа и выберите удобный сеанс. Это демонстрация выставки для портфолио.</p>
+        </div>
+        <div class="visit-actions">
+          <button class="button button-primary plan-trigger" type="button" aria-haspopup="dialog">Выбрать демо-сеанс</button>
+          <p id="saved-plan" class="saved-plan" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <a class="wordmark" href="#top" aria-label="Пелагия, в начало"><svg aria-hidden="true"><use href="#mark"/></svg><span>Пелагия</span></a>
+    <p>Концепт выставки для портфолио</p>
+  </footer>
+
+  <dialog id="visit-dialog" class="visit-dialog" aria-labelledby="planner-title">
+    <div class="drawer-heading"><h2 id="planner-title">План визита</h2><button class="icon-button close-dialog" type="button" aria-label="Закрыть план визита" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <form id="planner">
+      <p>Выберите день и время. План сохранится в этом браузере.</p>
+      <fieldset class="session-field">
+        <legend>День</legend>
+        <div class="choices">
+          <label><input type="radio" name="day" value="fri"><span>Пятница</span></label>
+          <label><input type="radio" name="day" value="sat"><span>Суббота</span></label>
+          <label><input type="radio" name="day" value="sun"><span>Воскресенье</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="session-field">
+        <legend>Время</legend>
+        <div class="choices" id="times"></div>
+      </fieldset>
+      <p class="session-summary" id="session-summary" aria-live="polite"></p>
+      <button class="button button-primary full" type="submit">Сохранить план</button>
+      <p class="demo-note">Демо-сценарий без оплаты и регистрации.</p>
+    </form>
+    <div id="confirmation" class="confirmation" hidden>
+      <svg aria-hidden="true"><use href="#check"/></svg>
+      <h3 id="confirmed-title" tabindex="-1">План сохранён</h3>
+      <p id="confirmed-session"></p>
+      <button class="button button-primary full" id="finish" type="button">Готово</button>
+      <button class="button button-outline full" id="change-plan" type="button">Изменить сеанс</button>
+    </div>
+  </dialog>
+</body>
+</html>
